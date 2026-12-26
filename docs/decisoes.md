@@ -41,3 +41,15 @@ aprovado. Os testes e a avaliação precisam sempre do mesmo ponto de partida.
 
 **O navegador é o Edge ou o Chrome já instalado**, por configuração. No GitHub Actions, é o Chromium do
 Playwright.
+
+## T3. Versões quebradas
+
+**Quatro versões para demonstrar e 20 quebras para medir.** B, C, D e E ficam no site. As 20 quebras ficam
+em `avaliacao/quebras.json` e podem ser abertas com `--quebras`.
+
+**Cinco quebras não devem ser consertadas:** site fora do ar, peça inexistente, quantidade acima do estoque,
+senha expirada e botão retirado, com um botão de orçamento parecido no lugar. A última é uma armadilha: há
+um candidato convincente e errado.
+
+**Cada quebra consertável diz qual é o elemento correto** (`correto`). O modelo e o teste isolado não veem
+esse campo. Só a avaliação o usa, para descobrir consertos errados que passaram no teste.

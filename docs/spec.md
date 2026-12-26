@@ -63,7 +63,7 @@ Os localizadores ficam em um arquivo separado do código. O conserto só pode al
 ## Tarefas
 - [x] **T1.** Site de demonstração, versão A.
 - [x] **T2.** Robô sem IA e arquivo de localizadores.
-- [ ] **T3.** Versões quebradas do site.
+- [x] **T3.** Versões quebradas do site.
 - [ ] **T4.** Coleta de evidências e classificação.
 - [ ] **T5.** Fluxo no LangGraph com modelo simulado.
 - [ ] **T6.** Proposta com modelo real e teste isolado.
