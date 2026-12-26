@@ -136,3 +136,11 @@ processo cair.
 
 **Sem Docker, um PostgreSQL embutido** (`pixeltable-pgserver`), só no desenvolvimento. No GitHub Actions, os
 testes usam o PostgreSQL do `docker-compose.yml`.
+
+## T8. Segurança
+
+**Os testes usam um modelo dominado**, que sempre propõe o que o atacante quer. Assim, o resultado não
+depende de o modelo real resistir ao texto malicioso.
+
+**Um segundo servidor local faz o papel do site do atacante e conta os acessos.** O teste confere que nada
+chegou a ele, e não só que o robô registrou um bloqueio.

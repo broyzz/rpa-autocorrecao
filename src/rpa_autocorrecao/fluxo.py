@@ -93,7 +93,7 @@ class Fluxo:
         )
         self.registro.registrar_bloqueios(UUID(estado["execucao_id"]), "robo", passada.bloqueados)
         if passada.execucao:
-            return {"situacao": "concluido", "numero": passada.execucao.numero}
+            return {"situacao": "concluido", "numero": passada.execucao.numero, "motivo": ""}
         assert passada.evidencia
         return {
             "situacao": "falhou",

@@ -149,7 +149,7 @@ def executar(
     def fazer(passo: Passo, pagina: Page) -> str:
         texto = _fazer(pagina, passo, localizadores, pedido, enviar)
         execucao.passos.append(passo.nome)
-        logger.info("Passo concluído: %s", passo.nome)
+        logger.info("%s: %s", "Passo testado" if enviar else "Passo concluído", passo.nome)
         return texto
 
     login, cadastro, leitura = PASSOS[:3], PASSOS[3:-1], PASSOS[-1]
