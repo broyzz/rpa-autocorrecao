@@ -144,3 +144,13 @@ depende de o modelo real resistir ao texto malicioso.
 
 **Um segundo servidor local faz o papel do site do atacante e conta os acessos.** O teste confere que nada
 chegou a ele, e não só que o robô registrou um bloqueio.
+
+## T9. Imagem
+
+**A imagem só é enviada a partir da segunda proposta.** O HTML resolve a maioria dos casos e custa menos. A
+imagem ajuda quando o botão só tem um desenho, sem texto nem nome (quebra `q07`).
+
+**"Não achei" só com o HTML não encerra o caso.** O modelo tem mais uma chance, com a imagem. Se continuar
+sem achar, o caso é escalado sem gastar a terceira proposta.
+
+**Falta medir o ganho.** O modelo simulado ignora a imagem. Só o Gemini real pode mostrar se ela ajuda.

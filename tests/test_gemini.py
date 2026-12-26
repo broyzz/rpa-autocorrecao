@@ -4,6 +4,7 @@ Não prova que a integração com o serviço real funciona.
 """
 
 import json
+from dataclasses import replace
 from functools import cache
 from typing import Any
 
@@ -99,6 +100,13 @@ def test_o_que_e_enviado() -> None:
     assert dados["html"] == CASO.html
     assert dados["propostas_recusadas"][0]["motivo"] == "não serviu"
     assert pedido["response_format"]["schema"]["properties"]["tipo"]["enum"]
+
+
+def test_imagem_e_enviada_quando_existe() -> None:
+    servidor = Servidor(json.dumps(ACHOU))
+    propor(servidor, replace(CASO, tela=b"png"))
+    imagem = servidor.pedidos[0]["input"][0]["content"][1]
+    assert imagem == {"type": "image", "data": "cG5n", "mime_type": "image/png"}
 
 
 @pytest.mark.parametrize(

@@ -120,6 +120,8 @@ class Fluxo:
             localizador_antigo=entrada.localizador,
             html=evidencia.ler_html(),
             recusadas=[_recusada(t) for t in estado["tentativas"]],
+            # A imagem custa mais tokens. Só vai se o HTML não bastou na primeira proposta.
+            tela=evidencia.ler_tela() if estado["tentativas"] else None,
         )
         tentativa: Tentativa
         try:
@@ -146,7 +148,10 @@ class Fluxo:
                 "modelo": modelo.nome,
                 "custo_usd": resposta.custo_usd,
             }
-            situacao = "proposto" if proposta.localizador else "sem_candidato"
+            if proposta.localizador:
+                situacao = "proposto"
+            else:  # sem candidato só no HTML: tenta mais uma vez, com a imagem
+                situacao = "sem_candidato" if caso.tela else "reprovado"
         return {"situacao": situacao, "tentativas": [*estado["tentativas"], tentativa]}
 
     def testar(self, estado: Estado) -> Estado:

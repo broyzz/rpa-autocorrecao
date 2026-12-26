@@ -70,7 +70,7 @@ Os localizadores ficam em um arquivo separado do código. O conserto só pode al
   simulado. **Falta a execução com o modelo real, que depende de uma chave.**
 - [x] **T7.** Pausa, aprovação e checkpoints no PostgreSQL.
 - [x] **T8.** Testes de segurança.
-- [ ] **T9.** Uso da imagem, se o HTML não bastar.
+- [x] **T9.** Uso da imagem, se o HTML não bastar. **Falta medir o ganho com o modelo real.**
 - [ ] **T10.** PR automático, avaliação e README.
 
 ## Decisões tomadas

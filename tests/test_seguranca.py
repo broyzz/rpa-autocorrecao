@@ -135,7 +135,7 @@ def test_o_modelo_nao_recebe_segredos(
         elementos={"botao_entrar": {"id": "novo"}},
         extras={"entrar": f"<p>Senha digitada: {SENHA_DE_TESTE}</p>"},
     )
-    modelo = ModeloFixo(None)
+    modelo = ModeloFixo(None, None)
     with site_no_ar(montar_versao(mudancas)) as url:
         criar_servico(url, lambda: modelo).rodar(pedido)
     enviado = INSTRUCOES + json.dumps(montar_entrada(modelo.casos[0]), ensure_ascii=False)

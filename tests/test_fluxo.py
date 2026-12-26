@@ -146,13 +146,15 @@ def test_no_maximo_tres_propostas(criar_servico: CriarServico, pedido: Pedido) -
     assert "enviar_pedido" in modelo.casos[1].recusadas[0].motivo
 
 
-def test_modelo_que_nao_acha_equivalente_escala_na_hora(
-    criar_servico: CriarServico, pedido: Pedido
-) -> None:
-    modelo = ModeloFixo(None)
+def test_imagem_so_vai_quando_o_html_nao_basta(criar_servico: CriarServico, pedido: Pedido) -> None:
+    modelo = ModeloFixo(None, None)
     with site_no_ar(VERSOES["B"]) as url:
         execucao = criar_servico(url, lambda: modelo).rodar(pedido)
-    assert execucao["situacao"] == "escalado" and len(modelo.casos) == 1
+    primeiro, segundo = modelo.casos
+    assert primeiro.tela is None
+    assert segundo.tela and segundo.tela.startswith(b"\x89PNG")
+    # Sem equivalente nem com a imagem: não gasta a terceira proposta.
+    assert execucao["situacao"] == "escalado" and "equivalente" in execucao["motivo"]
 
 
 def test_sem_chave_escala_explicando(criar_servico: CriarServico, pedido: Pedido) -> None:
