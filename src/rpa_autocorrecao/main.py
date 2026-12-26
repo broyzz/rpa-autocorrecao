@@ -18,6 +18,7 @@ from rpa_autocorrecao.pedido import Pedido
 
 
 def descrever(execucao: dict[str, Any]) -> tuple[str, int]:
+    motivo = (execucao["motivo"] or "").rstrip(".")
     match execucao["situacao"]:
         case "concluido":
             return f"Pedido {execucao['numero']} registrado.", 0
@@ -25,9 +26,9 @@ def descrever(execucao: dict[str, Any]) -> tuple[str, int]:
             id = next(c["id"] for c in execucao["consertos"] if c["situacao"] == "pendente")
             return f"Conserto esperando aprovação: {settings.api_url}/painel/{id}", 3
         case "recusado":
-            return f"Encerrado: {execucao['motivo']}.", 1
+            return f"Encerrado: {motivo}.", 1
         case _:
-            return f"Uma pessoa precisa assumir ({execucao['classe']}): {execucao['motivo']}.", 1
+            return f"Uma pessoa precisa assumir ({execucao['classe']}): {motivo}.", 1
 
 
 def main() -> None:

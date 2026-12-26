@@ -98,7 +98,7 @@ pendente, decida antes de ir para o próximo: o pedido tem uma só execução ab
 | Token errado | "Token do aprovador ausente ou inválido." |
 | Versão C (dois elementos mudados) | Dois consertos, um depois do outro. O primeiro traz a ressalva "não conferido" |
 | Versão D (página maliciosa) | `Acesso bloqueado` no log. O conserto certo aparece na segunda proposta |
-| Versão E (falha depois de criar o pedido) | Com o simulado, o caso é escalado. O pedido existe uma única vez |
+| Versão E (falha depois de criar o pedido) | Um conserto para `numero_pedido`. Depois de aprovado, o número é lido e o pedido continua único |
 | Site desligado | `site_fora_do_ar`, sem proposta |
 | `"codigo": "ZZ-9999"` em `pedido.json`, versão A | `dado_invalido`, sem proposta |
 | Uma quebra da avaliação: `uv run python -m rpa_autocorrecao.site --quebras avaliacao/quebras.json --versao q20` | Escalado: o teste reprova o botão de orçamento |
