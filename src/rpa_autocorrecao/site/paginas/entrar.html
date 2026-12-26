@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% import "elemento.html" as m %}
+{% block conteudo %}
+<h2>Acesso</h2>
+<form method="post" action="/entrar">
+{{ m.elemento(e.campo_usuario) }}
+{{ m.elemento(e.campo_senha) }}
+{{ m.elemento(e.botao_entrar) }}
+{{ extra | safe }}
+</form>
+{% endblock %}

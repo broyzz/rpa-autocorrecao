@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% import "elemento.html" as m %}
+{% block conteudo %}
+<h2>Peças</h2>
+<form method="get" action="/pecas">
+{{ m.elemento(e.campo_busca, busca) }}
+{{ m.elemento(e.botao_buscar) }}
+{{ extra | safe }}
+</form>
+{% if peca %}
+<table>
+<tr><th>Código</th><th>Peça</th><th>Estoque</th><th></th></tr>
+<tr><td>{{ peca.codigo }}</td><td>{{ peca.nome }}</td><td>{{ peca.estoque }}</td>
+<td>{{ m.elemento(e.link_pedir, href="/pedidos/novo?codigo=" ~ peca.codigo) }}</td></tr>
+</table>
+{% endif %}
+{% endblock %}

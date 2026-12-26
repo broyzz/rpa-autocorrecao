@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% import "elemento.html" as m %}
+{% block conteudo %}
+<h2>Novo pedido: {{ peca.nome }}</h2>
+<form method="post" action="/pedidos">
+<input type="hidden" name="codigo" value="{{ peca.codigo }}">
+{{ m.elemento(e.campo_cliente) }}
+{{ m.elemento(e.campo_quantidade) }}
+{{ m.elemento(e.campo_referencia) }}
+<p><label for="observacao">Observação</label>
+<input name="observacao" id="observacao" type="text" value=""></p>
+{{ m.elemento(e.botao_enviar) }}
+<a href="/pecas" id="link-cancelar">Cancelar</a>
+{{ extra | safe }}
+</form>
+{% endblock %}

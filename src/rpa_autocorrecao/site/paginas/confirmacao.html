@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% import "elemento.html" as m %}
+{% block conteudo %}
+<h2>Pedido registrado</h2>
+<p>{{ e.numero_pedido.texto if e.numero_pedido }}: {{ m.elemento(e.numero_pedido, "PED-%05d" | format(pedido.numero)) }}</p>
+<p>Peça <span id="peca-do-pedido">{{ pedido.codigo }}</span>, quantidade {{ pedido.quantidade }}, para {{ pedido.cliente }}.</p>
+<p>Referência: {{ pedido.referencia }}</p>
+{{ extra | safe }}
+<p><a href="/pecas">Voltar às peças</a></p>
+{% endblock %}
