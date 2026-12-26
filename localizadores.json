@@ -37,7 +37,7 @@
   },
   "botao_enviar": {
     "descricao": "Botão que envia o pedido e o registra",
-    "localizador": { "tipo": "css", "valor": "#btn-enviar" }
+    "localizador": { "tipo": "css", "valor": "#confirmar-pedido" }
   },
   "numero_pedido": {
     "descricao": "Número do pedido registrado, na confirmação",
