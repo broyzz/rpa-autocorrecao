@@ -162,6 +162,10 @@ class Registro:
             raise DecisaoConflitante(f"O conserto já está {conserto['situacao']}.")
         return conserto
 
+    def registrar_publicacao(self, id: UUID, onde: str) -> None:
+        with self.pool.connection() as conexao:
+            conexao.execute("UPDATE consertos SET publicacao = %s WHERE id = %s", [onde, id])
+
     def marcar_conserto(self, id: UUID, situacao: str) -> None:
         with self.pool.connection() as conexao:
             conexao.execute("UPDATE consertos SET situacao = %s WHERE id = %s", [situacao, id])

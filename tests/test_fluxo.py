@@ -195,7 +195,9 @@ def test_uma_execucao_nao_roda_em_dois_lugares(criar_servico: CriarServico, pedi
         servico.continuar(id, espera_ms=100)
 
 
-@pytest.mark.parametrize("etapa", ["criar_conserto", "marcar_conserto", "atualizar_execucao"])
+@pytest.mark.parametrize(
+    "etapa", ["criar_conserto", "marcar_conserto", "registrar_publicacao", "atualizar_execucao"]
+)
 def test_retoma_de_uma_queda_em_qualquer_gravacao(
     criar_servico: CriarServico,
     pedido: Pedido,

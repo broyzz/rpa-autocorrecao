@@ -6,7 +6,8 @@ propor ──> escalar, depois de 3 propostas sem sucesso
 testar ──> propor, se foi reprovada
 pedir_aprovacao
 aguardar ──> recusar, se a pessoa recusou
-aplicar ──> executar, para continuar o pedido
+aplicar
+publicar ──> executar, para continuar o pedido
 
 O fluxo pausa em `aguardar`. O programa pode ser encerrado ali e em qualquer outro ponto.
 """
@@ -86,6 +87,7 @@ class Fluxo:
     arquivo: Path  # o único arquivo que um conserto pode mudar
     criar_modelo: Callable[[], Modelo]  # chamado só quando há o que consertar
     registro: Registro
+    publicar_conserto: Callable[[dict[str, Any]], str]  # devolve onde ficou
 
     def executar(self, estado: Estado) -> Estado:
         passada = rodar_robo(
@@ -223,6 +225,13 @@ class Fluxo:
             "consertados": [*estado.get("consertados", []), elemento],
         }
 
+    def publicar(self, estado: Estado) -> Estado:
+        id = UUID(estado["conserto_id"])
+        onde = self.publicar_conserto(self.registro.obter_conserto(id))
+        self.registro.registrar_publicacao(id, onde)
+        logger.info("Conserto publicado em %s", onde)
+        return {}
+
     def recusar(self, estado: Estado) -> Estado:
         comentario = self.registro.obter_conserto(UUID(estado["conserto_id"]))["comentario"]
         return {"situacao": "recusado", "motivo": f"conserto recusado: {comentario or '-'}"}
@@ -249,6 +258,7 @@ class Fluxo:
             "pedir_aprovacao": self.pedir_aprovacao,
             "aguardar": self.aguardar,
             "aplicar": self.aplicar,
+            "publicar": self.publicar,
             "recusar": self.recusar,
             "escalar": self.escalar,
         }
@@ -269,8 +279,9 @@ class Fluxo:
             "aguardar", lambda e: "aplicar" if e["situacao"] == "aprovado" else "recusar"
         )
         grafo.add_conditional_edges(
-            "aplicar", lambda e: "executar" if e["situacao"] == "aplicado" else "escalar"
+            "aplicar", lambda e: "publicar" if e["situacao"] == "aplicado" else "escalar"
         )
+        grafo.add_edge("publicar", "executar")
         grafo.add_edge("recusar", END)
         grafo.add_edge("escalar", END)
         return grafo.compile(checkpointer=checkpoints)

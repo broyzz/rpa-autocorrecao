@@ -33,6 +33,7 @@ CREATE TABLE IF NOT EXISTS consertos (
     situacao text NOT NULL DEFAULT 'pendente'
         CHECK (situacao IN ('pendente', 'aprovado', 'recusado', 'aplicado', 'nao_aplicado')),
     comentario text,
+    publicacao text,  -- endereço do pull request ou caminho do arquivo de diferenças
     criado_em timestamptz NOT NULL DEFAULT now(),
     decidido_em timestamptz
 );

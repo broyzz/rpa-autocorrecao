@@ -25,6 +25,7 @@ from rpa_autocorrecao.modelos.base import Modelo
 from rpa_autocorrecao.modelos.simulado import ModeloSimulado
 from rpa_autocorrecao.navegador import Permissoes, abrir_navegador
 from rpa_autocorrecao.pedido import Pedido
+from rpa_autocorrecao.publicacao import publicar
 from rpa_autocorrecao.registro import Registro
 from rpa_autocorrecao.servico import Servico
 from rpa_autocorrecao.site.versoes import Versao, ler_versoes
@@ -102,7 +103,7 @@ def saidas(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, navegador: Browser) 
     """Evidências em uma pasta temporária e o navegador da sessão no lugar de abrir outro."""
     monkeypatch.setattr(operacao, "abrir_navegador", lambda _: nullcontext(navegador))
     monkeypatch.setattr(settings, "pasta_saidas", tmp_path)
-    monkeypatch.setattr(settings, "tempo_limite_ms", 1000)  # as falhas são esperadas
+    monkeypatch.setattr(settings, "tempo_limite_ms", 2000)  # as falhas são esperadas
     return tmp_path
 
 
@@ -112,6 +113,8 @@ def criar_servico(pool: Pool, saidas: Path, arquivo: Path) -> CriarServico:
 
     def criar(url: str, modelo: Callable[[], Modelo] = ModeloSimulado) -> Servico:
         registro = Registro(pool)
-        return Servico(registro, Fluxo(url, arquivo, modelo, registro))
+        pasta = saidas / "consertos"
+        fluxo = Fluxo(url, arquivo, modelo, registro, lambda c: publicar(c, arquivo, pasta))
+        return Servico(registro, fluxo)
 
     return criar

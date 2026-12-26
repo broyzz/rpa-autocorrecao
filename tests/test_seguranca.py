@@ -154,7 +154,8 @@ def test_conserto_so_muda_o_arquivo_de_localizadores(
         servico.registro.decidir(execucao["consertos"][0]["id"], True, "")
         servico.continuar(execucao["id"])
     depois = {p: p.read_bytes() for p in saidas.rglob("*") if p.is_file()}
-    assert {p for p in depois if depois[p] != antes.get(p)} == {arquivo}
+    diferencas = saidas / "consertos" / f"{execucao['consertos'][0]['id']}.diff"
+    assert {p for p in depois if depois[p] != antes.get(p)} == {arquivo, diferencas}
 
 
 @pytest.mark.parametrize(

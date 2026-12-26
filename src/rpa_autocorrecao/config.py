@@ -30,6 +30,9 @@ class Settings(BaseSettings):
     banco_esquema: str = "public"
     api_url: str = "http://127.0.0.1:8005"  # só para montar o link da aprovação
 
+    # Repositório (dono/nome) que recebe o pull request. Vazio, só grava as diferenças em arquivo.
+    github_repositorio: str = ""
+
     # Quem aprova consertos usa este token. Vazio, ninguém aprova.
     aprovador_token: SecretStr = SecretStr("")
 

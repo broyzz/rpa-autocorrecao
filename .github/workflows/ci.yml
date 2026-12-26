@@ -24,3 +24,17 @@ jobs:
       - run: docker compose up -d --wait
       - run: uv run playwright install --with-deps chromium
       - run: uv run pytest -n auto
+
+  avaliacao:
+    runs-on: ubuntu-latest
+    env:
+      NAVEGADOR_CANAL: ""
+      PROVEDOR: simulado
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+      - run: uv sync --locked
+      - run: docker compose up -d --wait
+      - run: uv run playwright install --with-deps chromium
+      - name: Reprova se um conserto errado passar no teste ou se um caso não for escalado
+        run: uv run python -m rpa_autocorrecao.medicao --paralelo 3 --conferir

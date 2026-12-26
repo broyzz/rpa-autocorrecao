@@ -9,6 +9,9 @@
 <tr><th>Motivo, segundo o modelo</th><td>{{ c.motivo }}</td></tr>
 <tr><th>Modelo e propostas</th><td>{{ c.modelo }}, {{ c.propostas }}ª proposta</td></tr>
 </table>
+{% if c.publicacao %}
+<p>Publicado em {% if c.publicacao.startswith("https://github.com/") %}<a href="{{ c.publicacao }}">{{ c.publicacao }}</a>{% else %}<code>{{ c.publicacao }}</code>{% endif %}</p>
+{% endif %}
 <h2>Teste isolado</h2>
 <ul>
 {% for v in c.teste.verificacoes %}
