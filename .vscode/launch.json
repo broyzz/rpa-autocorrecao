@@ -1,0 +1,12 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Rodar projeto",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "rpa_autocorrecao.main",
+      "console": "integratedTerminal"
+    }
+  ]
+}
