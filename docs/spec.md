@@ -30,7 +30,8 @@ Fazer o robô investigar a própria falha, propor um conserto testado e pedir ap
 Site de demonstração na porta 8010, API na 8005 e PostgreSQL na 5445.
 - `python -m rpa_autocorrecao.main --pedido pedido.json` roda o robô.
 - `GET /consertos/{id}` mostra antes, depois, motivo e resultado do teste.
-- `POST /consertos/{id}/decisao` com `{"aprovado": true, "comentario": "..."}`.
+- `POST /consertos/{id}/decisao` com `{"aprovado": true, "comentario": "..."}`. Exige o token do aprovador
+  (acrescentado na T7; motivo em docs/decisoes.md).
 
 Os localizadores ficam em um arquivo separado do código. O conserto só pode alterar esse arquivo.
 
@@ -71,7 +72,7 @@ Os localizadores ficam em um arquivo separado do código. O conserto só pode al
 - [x] **T7.** Pausa, aprovação e checkpoints no PostgreSQL.
 - [x] **T8.** Testes de segurança.
 - [x] **T9.** Uso da imagem, se o HTML não bastar. **Falta medir o ganho com o modelo real.**
-- [ ] **T10.** PR automático, avaliação e README.
+- [x] **T10.** PR automático, avaliação e README. **Falta a avaliação com o modelo real.**
 
 ## Decisões tomadas
 - O site imita o cadastro de pedidos de uma distribuidora de peças fictícia.

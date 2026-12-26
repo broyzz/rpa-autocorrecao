@@ -6,6 +6,7 @@
       "type": "debugpy",
       "request": "launch",
       "module": "rpa_autocorrecao.main",
+      "args": ["--pedido", "pedido.json"],
       "console": "integratedTerminal"
     }
   ]

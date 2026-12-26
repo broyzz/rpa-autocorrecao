@@ -7,6 +7,7 @@ Uso: uv run python exemplos/sem_docker.py api         inicia a API na porta 8005
 Os comandos podem rodar ao mesmo tempo: eles usam o mesmo banco. Os dados ficam em .dados-locais/.
 """
 
+import logging
 import os
 import sys
 from pathlib import Path
@@ -23,6 +24,7 @@ def main() -> None:
     if comando not in ("api", *MODULOS):
         sys.exit(__doc__)
     PASTA.mkdir(exist_ok=True)
+    logging.getLogger("pixeltable_pgserver").setLevel("WARNING")
     postgres = pixeltable_pgserver.get_server(PASTA / "postgres", cleanup_mode="stop")
     os.environ["DATABASE_URL"] = postgres.get_uri()
 

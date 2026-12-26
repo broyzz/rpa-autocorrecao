@@ -154,3 +154,25 @@ imagem ajuda quando o botão só tem um desenho, sem texto nem nome (quebra `q07
 sem achar, o caso é escalado sem gastar a terceira proposta.
 
 **Falta medir o ganho.** O modelo simulado ignora a imagem. Só o Gemini real pode mostrar se ela ajuda.
+
+## T10. Pull request e avaliação
+
+**O pull request é montado pela API do GitHub, com o comando `gh`.** A cópia local do repositório não é
+tocada, só um arquivo é enviado e o programa nunca vê a credencial. No fim, o código confere quais arquivos
+o PR altera. Alternativa descartada: `git commit` e `git push` na pasta do projeto, que poderiam levar junto
+alterações de outra pessoa.
+
+**O arquivo de diferenças é sempre gravado.** Se o GitHub falhar, o robô continua: o conserto já foi
+aprovado e aplicado.
+
+**O texto do modelo vai para o PR dentro de um bloco de código**, para não virar link nem menção.
+
+**A avaliação aprova sozinha tudo o que passa no teste isolado.** É o pior caso: uma pessoa que aprova sem
+olhar. Assim, "conserto errado que passou" mede só o teste. O gabarito é conferido na página guardada, e nem
+o modelo nem o teste o conhecem.
+
+**O GitHub Actions reprova se um conserto errado passar ou se um caso não for escalado.** A meta de 12 em 15
+não trava, porque depende do modelo. O simulado faz 11, e ajustá-lo às quebras só melhoraria o número.
+
+**As quebras podem ser medidas em paralelo** (`--paralelo 3`), mas os tempos publicados são
+de uma execução sem paralelismo.

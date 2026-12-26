@@ -139,7 +139,7 @@ def descrever(conserto: dict[str, Any]) -> str:
     )
     return f"""\
 O site mudou e o robô parou no passo `{conserto["passo"]}`. Este conserto passou no teste
-isolado, sem criar pedido, e foi aprovado no painel. Só o arquivo de localizadores muda.
+isolado, sem criar pedido, e foi aprovado. Só o arquivo de localizadores muda.
 
 Comentário da aprovação: `{_em_codigo(conserto["comentario"] or "-")}`
 
