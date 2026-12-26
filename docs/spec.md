@@ -65,7 +65,7 @@ Os localizadores ficam em um arquivo separado do código. O conserto só pode al
 - [x] **T2.** Robô sem IA e arquivo de localizadores.
 - [x] **T3.** Versões quebradas do site.
 - [x] **T4.** Coleta de evidências e classificação.
-- [ ] **T5.** Fluxo no LangGraph com modelo simulado.
+- [x] **T5.** Fluxo no LangGraph com modelo simulado.
 - [ ] **T6.** Proposta com modelo real e teste isolado.
 - [ ] **T7.** Pausa, aprovação e checkpoints no PostgreSQL.
 - [ ] **T8.** Testes de segurança.

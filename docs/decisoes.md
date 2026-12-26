@@ -68,3 +68,13 @@ saem. A senha é ocultada também em textos, e coberta na imagem onde quer que a
 
 **As evidências são arquivos em `saidas/evidencias/`.** No banco e nos checkpoints fica só a referência.
 Elas podem conter dados do pedido, como o nome do cliente, e não são apagadas sozinhas.
+
+## T5. Fluxo e modelo simulado
+
+**O modelo não tem ferramentas.** Ele recebe um caso e devolve um localizador e um motivo, em formato fixo.
+Não navega, não executa comando e não escreve arquivo. Alternativa descartada: um agente que explora a
+página sozinho. Seria mais capaz, mas cada ferramenta seria um caminho a mais para um ataque.
+
+**O modelo só é criado quando há o que consertar.** O robô normal roda sem chave e sem carregar o SDK.
+
+**O modelo simulado compara palavras.** Não entende sinônimos nem vê a imagem. Serve para testar o fluxo.
