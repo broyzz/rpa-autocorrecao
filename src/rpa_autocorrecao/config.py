@@ -26,6 +26,13 @@ class Settings(BaseSettings):
     arquivo_localizadores: Path = Path("localizadores.json")
     pasta_saidas: Path = Path("saidas")  # evidências e diferenças
 
+    database_url: str = "postgresql://rpa:rpa@127.0.0.1:5445/rpa"
+    banco_esquema: str = "public"
+    api_url: str = "http://127.0.0.1:8005"  # só para montar o link da aprovação
+
+    # Quem aprova consertos usa este token. Vazio, ninguém aprova.
+    aprovador_token: SecretStr = SecretStr("")
+
     # Só é usado quando um elemento do site muda.
     provedor: Literal["gemini", "simulado"] = "gemini"
     gemini_api_key: SecretStr = SecretStr("")

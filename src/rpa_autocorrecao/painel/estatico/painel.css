@@ -1,0 +1,18 @@
+body { font: 16px/1.5 system-ui, sans-serif; margin: 0; color: #1d2733; background: #f6f7f9 }
+header { background: #1d2733; padding: .8rem 1.5rem }
+header a { color: #fff; font-weight: 600; text-decoration: none }
+main { max-width: 56rem; margin: 1.5rem auto; padding: 0 1.5rem }
+h1 { font-size: 1.4rem } h2 { font-size: 1.1rem; margin-top: 2rem }
+table { width: 100%; border-collapse: collapse; background: #fff }
+th, td { text-align: left; padding: .6rem; border-bottom: 1px solid #dde2e8; vertical-align: top; overflow-wrap: anywhere }
+code { background: #eef1f5; padding: .1rem .4rem; border-radius: 4px }
+.situacao { font-size: .85rem; font-weight: 600; padding: .15rem .6rem; border-radius: 1rem; background: #e3e8ee }
+.pendente, .aguardando { background: #fdeec8 }
+.aplicado, .aprovado, .concluido { background: #d6f0dd }
+.recusado, .escalado, .nao_aplicado { background: #fadbd8 }
+form { background: #fff; padding: 1rem; border: 1px solid #dde2e8; border-radius: 6px }
+label { display: block; font-weight: 600 }
+input { width: 100%; box-sizing: border-box; padding: .5rem; margin-bottom: .8rem }
+button { padding: .6rem 1.4rem; border: 0; border-radius: 4px; color: #fff; background: #1a7f43; cursor: pointer }
+button.recusar { background: #b3261e }
+img { max-width: 100%; border: 1px solid #dde2e8 }

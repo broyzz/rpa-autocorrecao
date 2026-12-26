@@ -1,38 +1,55 @@
 """Roda o robô.
 
 Uso: uv run python -m rpa_autocorrecao.main --pedido pedido.json
+     uv run python -m rpa_autocorrecao.main --retomar
+
+Códigos de saída: 0 concluído, 1 precisa de uma pessoa, 3 esperando aprovação.
 """
 
 import argparse
 import logging
 import sys
 from pathlib import Path
+from typing import Any
 
-from rpa_autocorrecao import localizadores
-from rpa_autocorrecao.classificacao import classificar
 from rpa_autocorrecao.config import settings
-from rpa_autocorrecao.operacao import Passada, rodar_no_site
+from rpa_autocorrecao.montagem import servico_no_ar
 from rpa_autocorrecao.pedido import Pedido
 
 
-def rodar(pedido: Pedido) -> Passada:
-    return rodar_no_site(localizadores.ler(settings.arquivo_localizadores), pedido)
+def descrever(execucao: dict[str, Any]) -> tuple[str, int]:
+    match execucao["situacao"]:
+        case "concluido":
+            return f"Pedido {execucao['numero']} registrado.", 0
+        case "aguardando":
+            id = next(c["id"] for c in execucao["consertos"] if c["situacao"] == "pendente")
+            return f"Conserto esperando aprovação: {settings.api_url}/painel/{id}", 3
+        case "recusado":
+            return f"Encerrado: {execucao['motivo']}.", 1
+        case _:
+            return f"Uma pessoa precisa assumir ({execucao['classe']}): {execucao['motivo']}.", 1
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Cadastra um pedido no site")
-    parser.add_argument("--pedido", type=Path, required=True)
+    grupo = parser.add_mutually_exclusive_group(required=True)
+    grupo.add_argument("--pedido", type=Path, help="arquivo JSON com o pedido")
+    grupo.add_argument(
+        "--retomar", action="store_true", help="continua o que foi interrompido ou já decidido"
+    )
     opcoes = parser.parse_args()
     logging.basicConfig(level=settings.log_level)
-    passada = rodar(Pedido.model_validate_json(opcoes.pedido.read_text(encoding="utf-8")))
-    if passada.evidencia:
-        classe, motivo = classificar(passada.evidencia)
-        print(f"O robô parou no passo {passada.evidencia.passo}. Causa: {classe} ({motivo}).")
-        print(f"Evidências: {passada.evidencia.pasta}")
-        sys.exit(1)
-    execucao = passada.execucao
-    assert execucao
-    print(f"Pedido {execucao.numero}{' já existia' if execucao.ja_existia else ' criado'}.")
+    pedido = opcoes.pedido and Pedido.model_validate_json(opcoes.pedido.read_text("utf-8"))
+    with servico_no_ar() as servico:
+        execucoes = [servico.rodar(pedido)] if pedido else servico.retomar_interrompidas()
+    codigo = 0
+    for execucao in execucoes:
+        texto, saida = descrever(execucao)
+        print(f"[{execucao['referencia']}] {texto}")
+        codigo = max(codigo, saida)
+    if not execucoes:
+        print("Nada para retomar.")
+    sys.exit(codigo)
 
 
 if __name__ == "__main__":

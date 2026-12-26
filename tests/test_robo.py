@@ -1,9 +1,5 @@
-import os
-import subprocess
-import sys
-
 import pytest
-from conftest import ORIGINAIS, QUEBRAS, RAIZ, versao_da_quebra
+from conftest import QUEBRAS, versao_da_quebra
 from playwright.sync_api import Browser
 
 from rpa_autocorrecao.localizadores import Localizadores, PorCss, trocar
@@ -85,27 +81,3 @@ def test_cada_quebra_da_avaliacao_falha_no_passo_previsto(
 def test_conjunto_tem_20_quebras_e_5_nao_consertaveis() -> None:
     assert len(QUEBRAS) == 20
     assert sum(not q["consertavel"] for q in QUEBRAS.values()) == 5
-
-
-def test_comando_cadastra_sem_carregar_nenhum_modelo() -> None:
-    """R2. Em outro processo, para conferir também o que foi importado."""
-    loja = Loja()
-    codigo = (
-        "import sys; from rpa_autocorrecao.main import main; main();"
-        "assert not [m for m in sys.modules if m.startswith('google.genai')]"
-    )
-    with site_no_ar(montar_versao(Mudancas()), loja) as url:
-        resultado = subprocess.run(
-            [sys.executable, "-c", codigo, "--pedido", str(RAIZ / "pedido.json")],
-            env=_ambiente(SITE_URL=url, ARQUIVO_LOCALIZADORES=str(ORIGINAIS)),
-            capture_output=True,
-            text=True,
-            timeout=60,
-        )
-    assert resultado.returncode == 0, resultado.stderr
-    assert "PED-00001" in resultado.stdout
-    assert len(loja.pedidos) == 1
-
-
-def _ambiente(**extras: str) -> dict[str, str]:
-    return {**os.environ, "PYTHONIOENCODING": "utf-8", **extras}

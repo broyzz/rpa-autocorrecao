@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<h1>Consertos</h1>
+{% if consertos %}
+<table>
+<tr><th>Situação</th><th>Elemento</th><th>Passo</th><th>Quando</th><th></th></tr>
+{% for c in consertos %}
+<tr><td><span class="situacao {{ c.situacao }}">{{ c.situacao }}</span></td><td>{{ c.elemento }}</td><td>{{ c.passo }}</td>
+<td>{{ c.criado_em.astimezone().strftime("%d/%m/%Y %H:%M") }}</td><td><a href="/painel/{{ c.id }}">Abrir</a></td></tr>
+{% endfor %}
+</table>
+{% else %}<p>Nenhum conserto proposto.</p>{% endif %}
+<h1>Execuções</h1>
+{% if execucoes %}
+<table>
+<tr><th>Situação</th><th>Pedido</th><th>Número</th><th>Motivo</th></tr>
+{% for e in execucoes %}
+<tr><td><span class="situacao {{ e.situacao }}">{{ e.situacao }}</span></td><td>{{ e.referencia }}</td><td>{{ e.numero or "-" }}</td><td>{{ e.motivo or "-" }}</td></tr>
+{% endfor %}
+</table>
+{% else %}<p>Nenhuma execução.</p>{% endif %}
+{% endblock %}

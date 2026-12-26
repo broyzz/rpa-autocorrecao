@@ -32,6 +32,7 @@ class ResultadoDoTeste(BaseModel):
     aprovado: bool
     verificacoes: list[Verificacao]
     duracao_ms: int
+    bloqueados: list[str] = []  # endereços fora da lista que alguém tentou abrir
 
     @property
     def motivo(self) -> str:
@@ -65,6 +66,7 @@ def testar_conserto(
         aprovado=all(v.ok is not False for v in verificacoes),
         verificacoes=verificacoes,
         duracao_ms=round((time.perf_counter() - inicio) * 1000),
+        bloqueados=permissoes.bloqueados,
     )
 
 

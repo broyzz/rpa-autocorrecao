@@ -102,3 +102,37 @@ toda variação de JSON Schema é aceita. A resposta é validada de novo pelo c�
 chave, o caso é escalado na hora, com a explicação.
 
 **Falta executar com o Gemini real.** Os testes usam respostas HTTP simuladas no formato da documentação.
+
+## T7. Pausa, aprovação e checkpoints
+
+**O fluxo pausa com `interrupt` e fica gravado no PostgreSQL.** O comando do robô termina com o código 3. A
+API pode ser reiniciada durante a espera. Os checkpoints são gravados antes da etapa seguinte começar
+(`durability="sync"`).
+
+**Uma etapa interrompida é refeita, e refazer não causa dano.** O conserto tem um id derivado da falha, a
+troca no arquivo é idempotente e o robô consulta a referência antes de enviar. Os checkpoints sozinhos não
+garantem execução única.
+
+**"Continuar do mesmo ponto" quer dizer do mesmo ponto do fluxo.** Uma sessão de navegador não sobrevive a
+uma queda. O robô refaz o login e a busca, que não alteram nada, mas nunca repete o pedido. Alternativa
+descartada: guardar os cookies da sessão no banco, que seriam uma credencial.
+
+**A decisão é gravada antes de o robô continuar.** Se a API cair entre as duas coisas, a execução é
+retomada quando ela voltar, ou com `--retomar`.
+
+**Aprovar exige um token**, que a spec não previa. Sem isso, qualquer programa da máquina, ou uma página
+aberta no navegador do aprovador, poderia aprovar. Com `APROVADOR_TOKEN` vazio, ninguém aprova. As consultas
+não exigem token, porque a API só deve ficar acessível na própria máquina.
+
+**O painel trata tudo como texto e tem uma política que proíbe scripts embutidos.** Ele mostra o motivo
+escrito pelo modelo, que pode ter sido influenciado pela página.
+
+**Se o arquivo mudou durante a espera, o conserto não é aplicado.** A pessoa aprovou outra diferença.
+
+**Se o elemento consertado falhar de novo na mesma execução, o caso é escalado.** Evita um ciclo sem fim.
+
+**Uma trava no PostgreSQL impede que dois processos cuidem da mesma execução.** Ela se solta sozinha se o
+processo cair.
+
+**Sem Docker, um PostgreSQL embutido** (`pixeltable-pgserver`), só no desenvolvimento. No GitHub Actions, os
+testes usam o PostgreSQL do `docker-compose.yml`.

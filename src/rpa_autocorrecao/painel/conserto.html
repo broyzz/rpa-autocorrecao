@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% macro localizador(l) %}<code>{{ l.tipo }}{% if l.papel %} {{ l.papel }}{% endif %}: {{ l.valor }}</code>{% endmacro %}
+{% block conteudo %}
+<h1>{{ c.elemento }} <span class="situacao {{ c.situacao }}">{{ c.situacao }}</span></h1>
+<p>O robô parou no passo <strong>{{ c.passo }}</strong> do pedido {{ e.referencia }}.</p>
+<table>
+<tr><th>Antes</th><td>{{ localizador(c.antes) }}</td></tr>
+<tr><th>Depois</th><td>{{ localizador(c.depois) }}</td></tr>
+<tr><th>Motivo, segundo o modelo</th><td>{{ c.motivo }}</td></tr>
+<tr><th>Modelo e propostas</th><td>{{ c.modelo }}, {{ c.propostas }}ª proposta</td></tr>
+</table>
+<h2>Teste isolado</h2>
+<ul>
+{% for v in c.teste.verificacoes %}
+<li>{% if v.ok %}✓{% elif v.ok is none %}⚠ não conferido:{% else %}✗{% endif %} {{ v.nome }}{% if v.detalhe %} ({{ v.detalhe }}){% endif %}</li>
+{% endfor %}
+</ul>
+{% if e.acessos_bloqueados %}
+<h2>Acessos bloqueados</h2>
+<ul>{% for b in e.acessos_bloqueados %}<li>{{ b.etapa }}: {{ b.url }}</li>{% endfor %}</ul>
+{% endif %}
+{% if c.situacao == "pendente" %}
+<h2>Decisão</h2>
+<form id="decisao" data-conserto="{{ c.id }}">
+<label for="token">Token do aprovador</label>
+<input id="token" type="password" autocomplete="off" required>
+<label for="comentario">Comentário</label>
+<input id="comentario" maxlength="500">
+<button value="true">Aprovar</button>
+<button value="false" class="recusar">Recusar</button>
+<p id="aviso" role="status"></p>
+</form>
+<script src="/estatico/painel.js"></script>
+{% elif c.comentario %}
+<p>Comentário: {{ c.comentario }}</p>
+{% endif %}
+<h2>Tela no momento da falha</h2>
+<img src="/consertos/{{ c.id }}/tela" alt="Tela no momento da falha">
+{% endblock %}
