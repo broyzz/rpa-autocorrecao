@@ -78,3 +78,27 @@ página sozinho. Seria mais capaz, mas cada ferramenta seria um caminho a mais p
 **O modelo só é criado quando há o que consertar.** O robô normal roda sem chave e sem carregar o SDK.
 
 **O modelo simulado compara palavras.** Não entende sinônimos nem vê a imagem. Serve para testar o fluxo.
+
+## T6. Modelo real e teste isolado
+
+**O teste isolado usa o próprio site, em um contexto novo do navegador, com as escritas interceptadas.** Só
+leituras e o login chegam ao site. O envio do pedido é barrado pelo código, que confere o endereço e os
+dados e responde no lugar do site. Alternativa descartada: um site de homologação, que nem sempre existe e
+pode não ter a mesma mudança. Limitação: supõe que abrir uma página (GET) não altera dados.
+
+**Achar um único elemento não basta.** O robô percorre o caminho inteiro. É a conferência dos dados do envio
+que descobre um campo trocado (observação no lugar do cliente) ou um botão parecido (orçamento no lugar de
+pedido).
+
+**Se outro elemento também mudou, o conserto passa com ressalva.** O passo consertado funcionou, mas não deu
+para conferir os dados do pedido. Quem aprova vê a ressalva, e a falha seguinte abre outro conserto.
+
+**Gemini pela Interactions API, com resposta em JSON Schema e `store=false`.** O formato é plano, porque nem
+toda variação de JSON Schema é aceita. A resposta é validada de novo pelo código. O modelo padrão é o
+`gemini-3.5-flash-lite`, a US$ 0,30 / 2,50 por milhão de tokens de entrada / saída (página oficial lida em
+2026-12-26).
+
+**Falha do modelo conta como proposta.** Assim, uma queda do serviço também termina em até 3 chamadas. Sem
+chave, o caso é escalado na hora, com a explicação.
+
+**Falta executar com o Gemini real.** Os testes usam respostas HTTP simuladas no formato da documentação.

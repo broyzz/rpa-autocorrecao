@@ -1,6 +1,7 @@
 """Configurações lidas do ambiente ou do arquivo .env."""
 
 from pathlib import Path
+from typing import Literal
 
 from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -24,6 +25,11 @@ class Settings(BaseSettings):
 
     arquivo_localizadores: Path = Path("localizadores.json")
     pasta_saidas: Path = Path("saidas")  # evidências e diferenças
+
+    # Só é usado quando um elemento do site muda.
+    provedor: Literal["gemini", "simulado"] = "gemini"
+    gemini_api_key: SecretStr = SecretStr("")
+    modelo: str = "gemini-3.5-flash-lite"
 
 
 settings = Settings()
