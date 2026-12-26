@@ -13,8 +13,11 @@ jobs:
 
   testes:
     runs-on: ubuntu-latest
+    env:
+      NAVEGADOR_CANAL: ""  # usa o Chromium do Playwright
     steps:
       - uses: actions/checkout@v5
       - uses: astral-sh/setup-uv@v7
       - run: uv sync --locked
-      - run: uv run pytest
+      - run: uv run playwright install --with-deps chromium
+      - run: uv run pytest -n auto

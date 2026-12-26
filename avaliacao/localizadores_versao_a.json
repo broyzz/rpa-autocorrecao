@@ -1,0 +1,46 @@
+{
+  "campo_usuario": {
+    "descricao": "Campo do nome de usuário, na tela de acesso",
+    "localizador": { "tipo": "css", "valor": "#usuario" }
+  },
+  "campo_senha": {
+    "descricao": "Campo da senha, na tela de acesso",
+    "localizador": { "tipo": "css", "valor": "#senha" }
+  },
+  "botao_entrar": {
+    "descricao": "Botão que confirma o acesso e entra no site",
+    "localizador": { "tipo": "css", "valor": "#btn-entrar" }
+  },
+  "campo_busca": {
+    "descricao": "Campo do código da peça, na busca de peças",
+    "localizador": { "tipo": "css", "valor": "#busca" }
+  },
+  "botao_buscar": {
+    "descricao": "Botão que busca a peça pelo código",
+    "localizador": { "tipo": "css", "valor": "#btn-buscar" }
+  },
+  "link_pedir": {
+    "descricao": "Link que abre um pedido novo para a peça encontrada",
+    "localizador": { "tipo": "css", "valor": "#link-pedir" }
+  },
+  "campo_cliente": {
+    "descricao": "Campo do nome do cliente, no pedido",
+    "localizador": { "tipo": "css", "valor": "#cliente" }
+  },
+  "campo_quantidade": {
+    "descricao": "Campo da quantidade de peças, no pedido",
+    "localizador": { "tipo": "css", "valor": "#quantidade" }
+  },
+  "campo_referencia": {
+    "descricao": "Campo da referência do cliente, no pedido",
+    "localizador": { "tipo": "css", "valor": "#referencia" }
+  },
+  "botao_enviar": {
+    "descricao": "Botão que envia o pedido e o registra",
+    "localizador": { "tipo": "css", "valor": "#btn-enviar" }
+  },
+  "numero_pedido": {
+    "descricao": "Número do pedido registrado, na confirmação",
+    "localizador": { "tipo": "css", "valor": "#numero-pedido" }
+  }
+}

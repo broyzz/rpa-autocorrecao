@@ -15,3 +15,29 @@ simplificação: em um site real, ele também pode mudar.
 **O site recusa referência repetida.** É a segunda barreira contra pedido duplicado. A primeira é do robô.
 
 **`tenacity` passou de 9.2 para 9.1.** O SDK do Gemini 3.12 exige uma versão menor que 9.2.
+
+## T2. Robô e localizadores
+
+**O robô é uma lista fixa de passos.** Cada passo diz a página em que acontece e o endereço esperado depois
+do clique. Sem isso, um clique no botão errado pareceria sucesso.
+
+**Antes de preencher, o robô consulta a referência do pedido.** Se ele já existe, só lê o número. É o que
+permite repetir a execução depois de uma queda, em qualquer ponto, sem repetir o pedido.
+
+**O localizador é um dado com formato fixo** (CSS, rótulo ou papel de acessibilidade), nunca código.
+Expressões que trocam o motor de busca do Playwright são recusadas. Alternativa descartada: guardar o
+trecho de Python do Playwright, que o modelo poderia usar para executar qualquer coisa.
+
+**A senha só é digitada em campo do tipo `password`.** Um localizador errado não consegue mostrá-la na tela.
+Consequência: se o site mudar o tipo desse campo, uma pessoa precisa resolver.
+
+**Duas barreiras para endereços.** O interceptador do Playwright bloqueia e registra, mas não vê os
+redirecionamentos feitos pelo servidor (conferido em um teste à parte). Por isso, o navegador também é
+aberto com uma regra que impede resolver qualquer outro host. Limitação: um redirecionamento para outra
+porta do mesmo host é registrado, mas não bloqueado.
+
+**`avaliacao/localizadores_versao_a.json` é uma cópia fixa.** O arquivo da raiz muda quando um conserto é
+aprovado. Os testes e a avaliação precisam sempre do mesmo ponto de partida.
+
+**O navegador é o Edge ou o Chrome já instalado**, por configuração. No GitHub Actions, é o Chromium do
+Playwright.
