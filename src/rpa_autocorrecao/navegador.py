@@ -65,7 +65,8 @@ def abrir_navegador(permissoes: Permissoes) -> Iterator[Browser]:
             navegador.close()
 
 
-def abrir_contexto(navegador: Browser, permissoes: Permissoes) -> BrowserContext:
+@contextmanager
+def abrir_contexto(navegador: Browser, permissoes: Permissoes) -> Iterator[BrowserContext]:
     contexto = navegador.new_context(
         accept_downloads=False,
         service_workers="block",  # fariam pedidos que o interceptador não vê
@@ -93,4 +94,7 @@ def abrir_contexto(navegador: Browser, permissoes: Permissoes) -> BrowserContext
         lambda url: not permissoes.permite(url.replace("ws", "http", 1)), fechar_conexao
     )
     contexto.on("request", conferir_redirecionamento)
-    return contexto
+    try:
+        yield contexto
+    finally:
+        contexto.close()

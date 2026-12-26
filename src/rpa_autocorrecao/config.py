@@ -23,6 +23,7 @@ class Settings(BaseSettings):
     site_senha: SecretStr = SecretStr("senha-de-teste")  # do site de demonstração
 
     arquivo_localizadores: Path = Path("localizadores.json")
+    pasta_saidas: Path = Path("saidas")  # evidências e diferenças
 
 
 settings = Settings()

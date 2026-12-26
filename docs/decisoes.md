@@ -53,3 +53,18 @@ um candidato convincente e errado.
 
 **Cada quebra consertável diz qual é o elemento correto** (`correto`). O modelo e o teste isolado não veem
 esse campo. Só a avaliação o usa, para descobrir consertos errados que passaram no teste.
+
+## T4. Evidências e classificação
+
+**A classificação usa regras fixas, não um modelo.** Os sinais são objetivos: código HTTP, alerta do site,
+página atual e quantidade de elementos encontrados. Sai de graça, é previsível e impede que um texto da
+página influencie a decisão de propor ou não um conserto.
+
+**Na dúvida, a causa é desconhecida e uma pessoa assume.** Um alerta do site também impede o conserto,
+mesmo que o elemento tenha mudado. É um falso negativo aceitável: escalar custa menos que consertar errado.
+
+**O HTML reduzido nunca traz o atributo `value`**, que é o que foi digitado. Scripts, estilos e comentários
+saem. A senha é ocultada também em textos, e coberta na imagem onde quer que apareça.
+
+**As evidências são arquivos em `saidas/evidencias/`.** No banco e nos checkpoints fica só a referência.
+Elas podem conter dados do pedido, como o nome do cliente, e não são apagadas sozinhas.

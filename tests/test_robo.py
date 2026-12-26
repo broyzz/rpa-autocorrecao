@@ -1,10 +1,9 @@
-import json
 import os
 import subprocess
 import sys
 
 import pytest
-from conftest import ORIGINAIS, RAIZ
+from conftest import ORIGINAIS, QUEBRAS, RAIZ, versao_da_quebra
 from playwright.sync_api import Browser
 
 from rpa_autocorrecao.localizadores import Localizadores, PorCss, trocar
@@ -14,16 +13,11 @@ from rpa_autocorrecao.robo import PASSOS, Execucao, FalhaNoPasso, executar
 from rpa_autocorrecao.site.app import Loja, site_no_ar
 from rpa_autocorrecao.site.versoes import Mudancas, ler_versoes, montar_versao
 
-QUEBRAS = json.loads((RAIZ / "avaliacao" / "quebras.json").read_text(encoding="utf-8"))
-
 
 def rodar(navegador: Browser, url: str, originais: Localizadores, pedido: Pedido) -> Execucao:
-    contexto = abrir_contexto(navegador, Permissoes.do_site(url))
-    contexto.set_default_timeout(1000)  # as páginas são locais e a falha é esperada
-    try:
+    with abrir_contexto(navegador, Permissoes.do_site(url)) as contexto:
+        contexto.set_default_timeout(1000)  # as páginas são locais e a falha é esperada
         return executar(contexto.new_page(), url, originais, pedido)
-    finally:
-        contexto.close()
 
 
 def test_cria_o_pedido_e_nao_repete(
@@ -81,7 +75,7 @@ def test_cada_quebra_da_avaliacao_falha_no_passo_previsto(
     quebra = QUEBRAS[nome]
     pedido = pedido.model_copy(update=quebra.get("pedido", {}))
     with (
-        site_no_ar(ler_versoes(RAIZ / "avaliacao" / "quebras.json")[nome]) as url,
+        site_no_ar(versao_da_quebra(nome)) as url,
         pytest.raises(FalhaNoPasso) as falha,
     ):
         rodar(navegador, url, originais, pedido)

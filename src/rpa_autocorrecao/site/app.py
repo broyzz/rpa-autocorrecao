@@ -157,7 +157,11 @@ def criar_site(versao: Versao, loja: Loja | None = None) -> FastAPI:
 def site_no_ar(versao: Versao, loja: Loja | None = None, porta: int = 0) -> Iterator[str]:
     """Sobe o site em outra thread e devolve o endereço. Usado nos testes e na avaliação."""
     configuracao = uvicorn.Config(
-        criar_site(versao, loja), host="127.0.0.1", port=porta, log_level="warning"
+        criar_site(versao, loja),
+        host="127.0.0.1",
+        port=porta,
+        log_level="warning",
+        lifespan="off",
     )
     servidor = uvicorn.Server(configuracao)
     soquete = configuracao.bind_socket()

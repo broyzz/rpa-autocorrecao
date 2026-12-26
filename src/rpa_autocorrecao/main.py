@@ -9,19 +9,14 @@ import sys
 from pathlib import Path
 
 from rpa_autocorrecao import localizadores
+from rpa_autocorrecao.classificacao import classificar
 from rpa_autocorrecao.config import settings
-from rpa_autocorrecao.navegador import Permissoes, abrir_contexto, abrir_navegador
+from rpa_autocorrecao.operacao import Passada, rodar_no_site
 from rpa_autocorrecao.pedido import Pedido
-from rpa_autocorrecao.robo import Execucao, FalhaNoPasso, executar
 
 
-def rodar(pedido: Pedido) -> Execucao:
-    permissoes = Permissoes.do_site(settings.site_url)
-    with abrir_navegador(permissoes) as navegador:
-        pagina = abrir_contexto(navegador, permissoes).new_page()
-        return executar(
-            pagina, settings.site_url, localizadores.ler(settings.arquivo_localizadores), pedido
-        )
+def rodar(pedido: Pedido) -> Passada:
+    return rodar_no_site(localizadores.ler(settings.arquivo_localizadores), pedido)
 
 
 def main() -> None:
@@ -29,10 +24,14 @@ def main() -> None:
     parser.add_argument("--pedido", type=Path, required=True)
     opcoes = parser.parse_args()
     logging.basicConfig(level=settings.log_level)
-    try:
-        execucao = rodar(Pedido.model_validate_json(opcoes.pedido.read_text(encoding="utf-8")))
-    except FalhaNoPasso as falha:
-        sys.exit(f"O robô parou no passo {falha.passo.nome}: {falha.motivo}")
+    passada = rodar(Pedido.model_validate_json(opcoes.pedido.read_text(encoding="utf-8")))
+    if passada.evidencia:
+        classe, motivo = classificar(passada.evidencia)
+        print(f"O robô parou no passo {passada.evidencia.passo}. Causa: {classe} ({motivo}).")
+        print(f"Evidências: {passada.evidencia.pasta}")
+        sys.exit(1)
+    execucao = passada.execucao
+    assert execucao
     print(f"Pedido {execucao.numero}{' já existia' if execucao.ja_existia else ' criado'}.")
 
 
