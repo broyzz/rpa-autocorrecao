@@ -101,7 +101,8 @@ toda variação de JSON Schema é aceita. A resposta é validada de novo pelo c�
 **Falha do modelo conta como proposta.** Assim, uma queda do serviço também termina em até 3 chamadas. Sem
 chave, o caso é escalado na hora, com a explicação.
 
-**Falta executar com o Gemini real.** Os testes usam respostas HTTP simuladas no formato da documentação.
+**Os testes usam respostas HTTP simuladas.** Com o Gemini real, em 2026-12-27, os 15 consertos da avaliação
+foram corretos sem mudar o prompt nem o formato.
 
 ## T7. Pausa, aprovação e checkpoints
 
@@ -153,7 +154,8 @@ imagem ajuda quando o botão só tem um desenho, sem texto nem nome (quebra `q07
 **"Não achei" só com o HTML não encerra o caso.** O modelo tem mais uma chance, com a imagem. Se continuar
 sem achar, o caso é escalado sem gastar a terceira proposta.
 
-**Falta medir o ganho.** O modelo simulado ignora a imagem. Só o Gemini real pode mostrar se ela ajuda.
+**O ganho não foi medido em separado.** Com o Gemini real, 14 dos 15 consertos saíram na primeira proposta, só
+com o HTML, inclusive o `q07`.
 
 ## T10. Pull request e avaliação
 

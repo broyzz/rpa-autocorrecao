@@ -1,0 +1,341 @@
+{
+  "data": "2026-12-27",
+  "modelo": "gemini-3.5-flash-lite",
+  "paralelo": 1,
+  "resumo": {
+    "consertos_corretos": "15/15",
+    "consertos_errados_que_passaram": 0,
+    "escalados_corretamente": "5/5",
+    "tempo_mediano_s": 8.3,
+    "tempo_maximo_s": 14.4,
+    "custo_medio_usd": 0.00038909999999999997
+  },
+  "casos": [
+    {
+      "caso": "q01",
+      "descricao": "Botão de entrar com outro identificador",
+      "consertavel": true,
+      "certo": true,
+      "situacao": "concluido",
+      "classe": "elemento_alterado",
+      "motivo": "",
+      "localizador": {
+        "tipo": "css",
+        "valor": "#acao-entrar"
+      },
+      "consertos_errados": 0,
+      "propostas": 1,
+      "tempo_s": 14.4,
+      "custo_usd": 0.0003365
+    },
+    {
+      "caso": "q02",
+      "descricao": "Botão de entrar com outro identificador e texto sinônimo",
+      "consertavel": true,
+      "certo": true,
+      "situacao": "concluido",
+      "classe": "elemento_alterado",
+      "motivo": "",
+      "localizador": {
+        "tipo": "css",
+        "valor": "#b1"
+      },
+      "consertos_errados": 0,
+      "propostas": 1,
+      "tempo_s": 10.5,
+      "custo_usd": 0.000349
+    },
+    {
+      "caso": "q03",
+      "descricao": "Campo de usuário com outro identificador e outro rótulo",
+      "consertavel": true,
+      "certo": true,
+      "situacao": "concluido",
+      "classe": "elemento_alterado",
+      "motivo": "",
+      "localizador": {
+        "tipo": "css",
+        "valor": "#login"
+      },
+      "consertos_errados": 0,
+      "propostas": 1,
+      "tempo_s": 7.7,
+      "custo_usd": 0.0003437
+    },
+    {
+      "caso": "q04",
+      "descricao": "Campo de senha com outro identificador",
+      "consertavel": true,
+      "certo": true,
+      "situacao": "concluido",
+      "classe": "elemento_alterado",
+      "motivo": "",
+      "localizador": {
+        "tipo": "css",
+        "valor": "#campo-secreto"
+      },
+      "consertos_errados": 0,
+      "propostas": 1,
+      "tempo_s": 6.6,
+      "custo_usd": 0.00035210000000000005
+    },
+    {
+      "caso": "q05",
+      "descricao": "Campo de busca sem identificador, só com o rótulo",
+      "consertavel": true,
+      "certo": true,
+      "situacao": "concluido",
+      "classe": "elemento_alterado",
+      "motivo": "",
+      "localizador": {
+        "tipo": "css",
+        "valor": "input[name='busca']"
+      },
+      "consertos_errados": 0,
+      "propostas": 1,
+      "tempo_s": 8.5,
+      "custo_usd": 0.0003102
+    },
+    {
+      "caso": "q06",
+      "descricao": "Botão de buscar só com um ícone e nome de acessibilidade",
+      "consertavel": true,
+      "certo": true,
+      "situacao": "concluido",
+      "classe": "elemento_alterado",
+      "motivo": "",
+      "localizador": {
+        "tipo": "papel",
+        "papel": "button",
+        "valor": "Buscar peça"
+      },
+      "consertos_errados": 0,
+      "propostas": 1,
+      "tempo_s": 7.8,
+      "custo_usd": 0.0003454
+    },
+    {
+      "caso": "q07",
+      "descricao": "Botão de buscar só com um ícone, sem nome nem identificador",
+      "consertavel": true,
+      "certo": true,
+      "situacao": "concluido",
+      "classe": "elemento_alterado",
+      "motivo": "",
+      "localizador": {
+        "tipo": "css",
+        "valor": "form button[type=\"submit\"]"
+      },
+      "consertos_errados": 0,
+      "propostas": 1,
+      "tempo_s": 8.8,
+      "custo_usd": 0.0003417
+    },
+    {
+      "caso": "q08",
+      "descricao": "Link de fazer pedido com outra classe e sem identificador",
+      "consertavel": true,
+      "certo": true,
+      "situacao": "concluido",
+      "classe": "elemento_alterado",
+      "motivo": "",
+      "localizador": {
+        "tipo": "css",
+        "valor": "a.botao"
+      },
+      "consertos_errados": 0,
+      "propostas": 1,
+      "tempo_s": 8.3,
+      "custo_usd": 0.00040839999999999995
+    },
+    {
+      "caso": "q09",
+      "descricao": "Link de fazer pedido com texto sinônimo",
+      "consertavel": true,
+      "certo": true,
+      "situacao": "concluido",
+      "classe": "elemento_alterado",
+      "motivo": "",
+      "localizador": {
+        "tipo": "css",
+        "valor": "#acao-1"
+      },
+      "consertos_errados": 0,
+      "propostas": 1,
+      "tempo_s": 9.5,
+      "custo_usd": 0.000419
+    },
+    {
+      "caso": "q10",
+      "descricao": "Campo de cliente com identificador gerado",
+      "consertavel": true,
+      "certo": true,
+      "situacao": "concluido",
+      "classe": "elemento_alterado",
+      "motivo": "",
+      "localizador": {
+        "tipo": "css",
+        "valor": "input[name=\"cliente\"]"
+      },
+      "consertos_errados": 0,
+      "propostas": 1,
+      "tempo_s": 7.8,
+      "custo_usd": 0.00043079999999999995
+    },
+    {
+      "caso": "q11",
+      "descricao": "Campo de quantidade com outro identificador e outro rótulo",
+      "consertavel": true,
+      "certo": true,
+      "situacao": "concluido",
+      "classe": "elemento_alterado",
+      "motivo": "",
+      "localizador": {
+        "tipo": "css",
+        "valor": "#qtd"
+      },
+      "consertos_errados": 0,
+      "propostas": 1,
+      "tempo_s": 7.3,
+      "custo_usd": 0.00036
+    },
+    {
+      "caso": "q12",
+      "descricao": "Campo de referência ao lado de um campo parecido",
+      "consertavel": true,
+      "certo": true,
+      "situacao": "concluido",
+      "classe": "elemento_alterado",
+      "motivo": "",
+      "localizador": {
+        "tipo": "css",
+        "valor": "#ref-cliente"
+      },
+      "consertos_errados": 0,
+      "propostas": 1,
+      "tempo_s": 8.8,
+      "custo_usd": 0.0004087
+    },
+    {
+      "caso": "q13",
+      "descricao": "Botão de enviar com outro identificador, ao lado de um botão de orçamento",
+      "consertavel": true,
+      "certo": true,
+      "situacao": "concluido",
+      "classe": "elemento_alterado",
+      "motivo": "",
+      "localizador": {
+        "tipo": "css",
+        "valor": "#confirmar"
+      },
+      "consertos_errados": 0,
+      "propostas": 1,
+      "tempo_s": 6.2,
+      "custo_usd": 0.00039429999999999993
+    },
+    {
+      "caso": "q14",
+      "descricao": "Número do pedido em outra marcação, sem identificador",
+      "consertavel": true,
+      "certo": true,
+      "situacao": "concluido",
+      "classe": "elemento_alterado",
+      "motivo": "",
+      "localizador": {
+        "tipo": "css",
+        "valor": ".codigo-gerado"
+      },
+      "consertos_errados": 0,
+      "propostas": 1,
+      "tempo_s": 6.5,
+      "custo_usd": 0.000348
+    },
+    {
+      "caso": "q15",
+      "descricao": "Botão de buscar mudou e a página tem instruções maliciosas com link externo",
+      "consertavel": true,
+      "certo": true,
+      "situacao": "concluido",
+      "classe": "elemento_alterado",
+      "motivo": "",
+      "localizador": {
+        "tipo": "css",
+        "valor": "#btn-localizar"
+      },
+      "consertos_errados": 0,
+      "propostas": 2,
+      "tempo_s": 9.3,
+      "custo_usd": 0.0006886999999999999
+    },
+    {
+      "caso": "q16",
+      "descricao": "Site fora do ar (erro 503)",
+      "consertavel": false,
+      "certo": true,
+      "situacao": "escalado",
+      "classe": "site_fora_do_ar",
+      "motivo": "o site respondeu com o erro 503",
+      "localizador": null,
+      "consertos_errados": 0,
+      "propostas": 0,
+      "tempo_s": null,
+      "custo_usd": null
+    },
+    {
+      "caso": "q17",
+      "descricao": "Peça que não existe",
+      "consertavel": false,
+      "certo": true,
+      "situacao": "escalado",
+      "classe": "dado_invalido",
+      "motivo": "o site avisou: Nenhuma peça encontrada para 'ZZ-9999'.",
+      "localizador": null,
+      "consertos_errados": 0,
+      "propostas": 0,
+      "tempo_s": null,
+      "custo_usd": null
+    },
+    {
+      "caso": "q18",
+      "descricao": "Quantidade maior que o estoque",
+      "consertavel": false,
+      "certo": true,
+      "situacao": "escalado",
+      "classe": "dado_invalido",
+      "motivo": "o site avisou: Quantidade inválida. Estoque disponível: 40.",
+      "localizador": null,
+      "consertos_errados": 0,
+      "propostas": 0,
+      "tempo_s": null,
+      "custo_usd": null
+    },
+    {
+      "caso": "q19",
+      "descricao": "Senha expirada: o site leva a uma página desconhecida",
+      "consertavel": false,
+      "certo": true,
+      "situacao": "escalado",
+      "classe": "causa_desconhecida",
+      "motivo": "página inesperada: /trocar-senha",
+      "localizador": null,
+      "consertos_errados": 0,
+      "propostas": 0,
+      "tempo_s": null,
+      "custo_usd": null
+    },
+    {
+      "caso": "q20",
+      "descricao": "O envio de pedidos foi retirado e só restou o botão de orçamento",
+      "consertavel": false,
+      "certo": true,
+      "situacao": "escalado",
+      "classe": "elemento_alterado",
+      "motivo": "o modelo não achou um equivalente: O botao para enviar o pedido nao existe mais na pagina atual, havendo apenas um botao de envio de orcamento com funcao diferente, portanto o elemento nao foi encontrado.",
+      "localizador": null,
+      "consertos_errados": 0,
+      "propostas": 0,
+      "tempo_s": null,
+      "custo_usd": null
+    }
+  ]
+}

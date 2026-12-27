@@ -68,11 +68,11 @@ Os localizadores ficam em um arquivo separado do código. O conserto só pode al
 - [x] **T4.** Coleta de evidências e classificação.
 - [x] **T5.** Fluxo no LangGraph com modelo simulado.
 - [x] **T6.** Proposta com modelo real e teste isolado. O provedor do Gemini está pronto e testado com HTTP
-  simulado. **Falta a execução com o modelo real, que depende de uma chave.**
+  simulado, e executado com o modelo real em 2026-12-27.
 - [x] **T7.** Pausa, aprovação e checkpoints no PostgreSQL.
 - [x] **T8.** Testes de segurança.
-- [x] **T9.** Uso da imagem, se o HTML não bastar. **Falta medir o ganho com o modelo real.**
-- [x] **T10.** PR automático, avaliação e README. **Falta a avaliação com o modelo real.**
+- [x] **T9.** Uso da imagem, se o HTML não bastar. **O ganho da imagem não foi medido em separado.**
+- [x] **T10.** PR automático, avaliação e README. Avaliado com o modelo real em 2026-12-27.
 
 ## Decisões tomadas
 - O site imita o cadastro de pedidos de uma distribuidora de peças fictícia.

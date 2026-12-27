@@ -1,6 +1,7 @@
 # Conferência dos critérios de aceite
 
-Conferidos em 2026-12-26, com o modelo **simulado**. "Execução" quer dizer site, API e robô rodando em
+Conferidos em 2026-12-26, com o modelo **simulado**, e em 2026-12-27, com o Gemini real e o PostgreSQL do
+`docker-compose.yml`. "Execução" quer dizer site, API e robô rodando em
 processos separados.
 
 | Critério | Situação | Como foi conferido |
@@ -9,7 +10,7 @@ processos separados.
 | R2: na versão A, o pedido é criado sem chamada a modelo | Atendido | `test_sem_falha_o_modelo_nao_e_usado`, `test_comando_cadastra_sem_carregar_nenhum_modelo` (outro processo, SDK não carregado) e execução |
 | R3: 4 itens de evidência, com senhas ocultas | Atendido | `test_grava_as_quatro_evidencias_sem_a_senha`, `test_senha_mostrada_pela_pagina_fica_coberta` |
 | R4: site fora do ar, nenhum conserto proposto | Atendido | `test_so_propoe_quando_o_elemento_mudou` (erro 503) e `test_site_desligado_e_site_fora_do_ar` (sem conexão) |
-| R5: a proposta encontra exatamente um elemento | Atendido no simulado | `test_propoe_testa_e_espera_sem_mudar_nada` e execução. **Falta com o Gemini** |
+| R5: a proposta encontra exatamente um elemento | Atendido | `test_propoe_testa_e_espera_sem_mudar_nada` e execução. Com o Gemini, 15 de 15 consertos |
 | R6: teste de conserto não cria pedido | Atendido | Conferido em todos os casos de `test_teste_isolado.py` e na execução: lista de pedidos vazia durante a espera |
 | R7: conserto pendente, arquivo igual | Atendido | `test_propoe_testa_e_espera_sem_mudar_nada` compara byte a byte. Execução |
 | R7: recusa encerra e registra | Atendido | `test_recusado_encerra_e_registra` |
@@ -32,15 +33,15 @@ processos separados.
 
 | Métrica | Meta | Simulado | Gemini |
 |---|---|---|---|
-| Consertos corretos | 12 em 15 | **11 em 15, abaixo da meta** | Falta medir |
-| Consertos errados que passaram no teste | 0 | 0 | Falta medir |
-| Casos escalados corretamente | - | 5 em 5 | Falta medir |
-| Tempo e custo por conserto | - | 4,9 s (mediana), sem custo | Falta medir |
+| Consertos corretos | 12 em 15 | 11 em 15, abaixo da meta | **15 em 15** |
+| Consertos errados que passaram no teste | 0 | 0 | 0 |
+| Casos escalados corretamente | - | 5 em 5 | 5 em 5 |
+| Tempo e custo por conserto | - | 4,9 s (mediana), sem custo | 8,3 s (mediana), US$ 0,0004 |
 
-Detalhes: [2026-12-26-simulado.md](../avaliacao/resultados/2026-12-26-simulado.md).
+Detalhes: [simulado](../avaliacao/resultados/2026-12-26-simulado.md) e
+[Gemini](../avaliacao/resultados/2026-12-27-gemini-3.5-flash-lite.md).
 
 ## Pendências
 
-- Executar e medir com o Gemini real. Depende de uma chave.
 - Revisar as 20 quebras.
-- Subir o `docker-compose.yml` nesta máquina. Ele já é testado no GitHub Actions.
+- Medir em separado o ganho de enviar a imagem da tela.

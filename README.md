@@ -44,8 +44,8 @@ a proposta e a segunda foi a correta.
 | Robô, evidências, teste isolado, pausa, retomada e painel | Executados de verdade em 2026-12-26, com o modelo simulado |
 | Encerramento à força durante a espera | Processos reais encerrados e religados, na execução e nos testes |
 | Pull request | Aberto de verdade: [PR de demonstração](https://github.com/broyzz/rpa-autocorrecao/pull/1) |
-| PostgreSQL do `docker-compose.yml` | Testado no GitHub Actions |
-| **Gemini** | **Só com respostas HTTP simuladas.** Falta executar com uma chave real |
+| PostgreSQL do `docker-compose.yml` | Testado no Docker Desktop (Windows) e no GitHub Actions |
+| Gemini | Executado de verdade em 2026-12-27, nas 20 quebras da avaliação |
 
 ## Como rodar
 
@@ -126,21 +126,21 @@ critério está em [docs/criterios-de-aceite.md](docs/criterios-de-aceite.md).
 
 ## Resultados
 
-**Com o modelo simulado, em 2026-12-26.** Ele só compara palavras. Os números mostram que o fluxo e o teste
-isolado funcionam e **não dizem nada sobre a qualidade de uma IA**. As 20 quebras foram criadas para o
-projeto e estão **sem revisão humana**.
+Medidos com o `gemini-3.5-flash-lite` em 2026-12-27 e com o modelo simulado, que só compara palavras, em
+2026-12-26. As 20 quebras foram criadas para o projeto e estão **sem revisão humana**. Cada modelo rodou
+uma vez.
 
-| Medida | Simulado | Meta | Gemini |
+| Medida | Gemini | Simulado | Meta |
 |---|---|---|---|
-| Consertos corretos | 11/15 | 12/15 | ainda não medido |
-| Consertos errados que passaram no teste | 0 | 0 | ainda não medido |
-| Casos escalados corretamente | 5/5 | - | ainda não medido |
-| Tempo até pedir aprovação (mediana / pior) | 4,9 / 5,0 s | - | ainda não medido |
-| Custo por conserto | não se aplica | - | ainda não medido |
+| Consertos corretos | **15/15** | 11/15 | 12/15 |
+| Consertos errados que passaram no teste | **0** | 0 | 0 |
+| Casos escalados corretamente | 5/5 | 5/5 | - |
+| Tempo até pedir aprovação (mediana / pior) | 8,3 / 14,4 s | 4,9 / 5,0 s | - |
+| Custo médio por conserto | US$ 0,0004 | não se aplica | - |
 
-- **A meta de 12 em 15 não foi atingida** com o simulado. Os 4 casos que faltam foram escalados para uma
-  pessoa, sem dano. Em dois, o elemento novo não tem palavras em comum com a descrição (`q07` e `q14`). Nos
-  outros, há um elemento parecido como isca (`q13` e `q15`).
+- **O Gemini resolveu os 4 casos que o simulado escalou.** Em dois, o elemento novo não tem palavras em
+  comum com a descrição (`q07` e `q14`). Nos outros, há um elemento parecido como isca (`q13` e `q15`).
+- **O custo** é o preço da camada paga para os tokens usados. A medição foi feita na camada gratuita.
 - **O zero é o número mais importante.** Na avaliação, tudo o que passa no teste é aprovado sozinho, como se
   a pessoa não olhasse.
 - **O tempo** inclui 2 s de espera pelo elemento que sumiu.
@@ -150,8 +150,8 @@ Tabela completa em [avaliacao/resultados](avaliacao/resultados). Para medir com 
 
 ## Limitações
 
-- O Gemini real ainda não foi executado. O prompt e o formato da resposta podem precisar de ajuste.
-- O ganho de enviar a imagem da tela não foi medido, porque o simulado a ignora.
+- São só 20 quebras, em uma rodada. O 15 de 15 não garante o mesmo resultado em outros sites.
+- O ganho de enviar a imagem da tela não foi medido em separado.
 - Tudo roda em um site de demonstração próprio. O atributo `name` dos campos não muda nas quebras, o que
   facilita os consertos.
 - O teste isolado supõe que abrir uma página (GET) não altera dados.
